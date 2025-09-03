@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App Bodega Logística</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>App Bodega — Logística</h1>
+    <p class="subtitle">Guardar productos (cajas) en pallets. Soporta múltiples códigos por entrada.</p>
+  </header>
+
+  <main class="container">
+    <section class="form-section">
+      <h2>Agregar producto(s) a pallet</h2>
+      <form id="productForm">
+        <label>
+          Códigos (separar por coma)
+          <input id="codes" placeholder="ej: ABC123,DEF456" required>
+        </label>
+        <label>
+          Descripción
+          <input id="description" placeholder="Descripción del producto" required>
+        </label>
+        <label>
+          Cantidad
+          <input id="quantity" type="number" min="1" value="1" required>
+        </label>
+        <label>
+          Nº Pallet
+          <input id="pallet" placeholder="Ej: P-001" required>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Agregar</button>
+          <button type="button" id="clearAll">Borrar todo</button>
+        </div>
+      </form>
+
+      <div class="search">
+        <input id="searchInput" placeholder="Buscar por código o descripción...">
+      </div>
+    </section>
+
+    <section class="list-section">
+      <aside class="pallet-list">
+        <h3>Pallets</h3>
+        <ul id="pallets"></ul>
+        <button id="showAll">Mostrar todos</button>
+
+        <!-- QR del pallet actual -->
+        <div id="qrContainer" style="margin-top:1rem; text-align:center; display:none;">
+          <h4>QR del Pallet</h4>
+          <div id="qrcode"></div>
+          <button id="downloadQR" style="margin-top:.5rem;">Descargar QR</button>
+        </div>
+      </aside>
+
+      <div class="products-area">
+        <h3 id="productsTitle">Productos</h3>
+        <div id="products"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Creador: Marcos Castillo • App Bodegas</small>
+  </footer>
+
+  <!-- Librería QRCode.js (funciona offline tras primer uso) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
